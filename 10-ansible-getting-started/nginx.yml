@@ -18,4 +18,18 @@
       ansible.builtin.copy:
         src: files/index.html
         dest: /var/www/html/index.html
+
+    - name: Hide nginx version                  
+      ansible.builtin.copy:
+        src: files/security.conf
+        dest: /etc/nginx/conf.d/security.conf
+      notify: Restart nginx
+
+  handlers:
+    - name: Restart nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+        
+
         
