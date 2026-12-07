@@ -1,23 +1,26 @@
 - name: Nginx set up
   hosts: web
   become: true
+  vars:
+    web_package: nginx
+    web_root : /var/www/html
   tasks:
     - name: Install Nginx
       apt:
-        name: nginx
+        name: "{{web_package}}"
         state: present
         update_cache: true #Kurmadan önce apt update yap.
     
     - name: Ensuring Nginx
       service:
-        name: nginx
+        name: "{{web_package}}"
         state: started
         enabled: true
 
     - name: Deploy custom index page                    
-      ansible.builtin.copy:
-        src: files/index.html
-        dest: /var/www/html/index.html
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: "{{web_root}}/index.html"
 
     - name: Hide nginx version                  
       ansible.builtin.copy:
@@ -28,7 +31,7 @@
   handlers:
     - name: Restart nginx
       ansible.builtin.service:
-        name: nginx
+        name: "{{web_package}}"
         state: reloaded
         
 
