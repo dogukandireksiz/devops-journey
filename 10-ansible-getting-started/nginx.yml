@@ -13,4 +13,9 @@
         name: nginx
         state: started
         enabled: true
+
+    - name: Deploy custom index page                    
+      ansible.builtin.copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
         
