@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: Reload nginx
+  ansible.builtin.service:
+    name: "{{web_package}}"
+    state: reloaded
+# handlers file for nginx

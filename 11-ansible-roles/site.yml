@@ -1,0 +1,5 @@
+- name: Web server set up
+  hosts: web
+  become: true
+  roles:
+    - nginx
