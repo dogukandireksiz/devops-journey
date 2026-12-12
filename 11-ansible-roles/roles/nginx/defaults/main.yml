@@ -1,6 +1,11 @@
 #SPDX-License-Identifier: MIT-0
 ---
 web_package: nginx
+extra_packages:
+  - htop
+  - tree
+  - curl
+install_extra_tools: true
 web_root: /var/www/html
 page_title: Hello from Ansible!
 # defaults file for nginx

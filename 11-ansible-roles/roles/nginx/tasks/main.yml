@@ -16,10 +16,19 @@
   ansible.builtin.template:
     src: index.html.j2
     dest: "{{web_root}}/index.html"
+  tags: page
 
 - name: Hide nginx version                  
   ansible.builtin.copy:
     src: security.conf
     dest: /etc/nginx/conf.d/security.conf
   notify: Reload nginx
+
+- name: Install extra tools
+  apt:
+    name: "{{item}}"
+    state: present
+  loop: "{{extra_packages}}"
+  when: install_extra_tools | bool
+  tags: tools
 # tasks file for nginx
