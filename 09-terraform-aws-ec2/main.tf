@@ -117,7 +117,7 @@ resource "aws_instance" "server" {
 
 resource "local_file" "inventory" {
   filename = "${path.module}/../11-ansible-roles/inventory.ini"
-  content  = templatefile("${path.module}/inventory.tftpl", { ips = ["13.53.101.96", "13.60.71.153", ] })
+  content  = templatefile("${path.module}/inventory.tftpl", { ips = aws_instance.server[*].public_ip })
   file_permission = "0644"
 }
 
