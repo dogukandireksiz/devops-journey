@@ -9,19 +9,19 @@ terraform {
 }
 
 provider "aws" {
-    region = "eu-north-1"
+  region = "eu-north-1"
 
-    default_tags {
-        tags = {
-            Project = "devops-journey"
-            ManagedBy = "terraform"
-        }
+  default_tags {
+    tags = {
+      Project   = "devops-journey"
+      ManagedBy = "terraform"
     }
+  }
 }
 
 resource "aws_s3_bucket" "journey" {
   bucket = "dogukan-devops-journey"
-  lifecycle{
+  lifecycle {
     prevent_destroy = true
   }
 }

@@ -9,10 +9,10 @@ terraform {
 }
 
 
-resource "kubernetes_namespace_v1" "nginx"{
-    metadata{
-        name = "nginx-${var.environment}"
-    }
+resource "kubernetes_namespace_v1" "nginx" {
+  metadata {
+    name = "nginx-${var.environment}"
+  }
 }
 
 locals {
@@ -21,7 +21,7 @@ locals {
 
 resource "kubernetes_deployment_v1" "nginx" {
   metadata {
-    name = "nginx"
+    name      = "nginx"
     namespace = kubernetes_namespace_v1.nginx.metadata[0].name
   }
 
@@ -45,7 +45,7 @@ resource "kubernetes_deployment_v1" "nginx" {
         container {
           image = "nginx"
           name  = "nginx-example"
-          port{
+          port {
             container_port = local.nginx_port
           }
         }
@@ -55,19 +55,19 @@ resource "kubernetes_deployment_v1" "nginx" {
 }
 
 
-resource "kubernetes_service_v1" "nginx"{
-    metadata{
-        name = "nginx"
-        namespace = kubernetes_namespace_v1.nginx.metadata[0].name
+resource "kubernetes_service_v1" "nginx" {
+  metadata {
+    name      = "nginx"
+    namespace = kubernetes_namespace_v1.nginx.metadata[0].name
+  }
+  spec {
+    selector = { app = "nginx" }
+    type     = "NodePort"
+    port {
+      port        = 80
+      target_port = local.nginx_port
+      node_port   = var.node_port
     }
-    spec {
-        selector = {app = "nginx"}
-        type = "NodePort"
-        port{
-            port=80
-            target_port=local.nginx_port
-            node_port=var.node_port
-        }
-    }
-} 
+  }
+}
 

@@ -6,27 +6,27 @@ terraform {
     }
   }
   required_version = ">= 1.6"
-  backend "s3"{
-    bucket = "dogukan-devops-journey"
-    key = "08-terraform-aws-vpc/terraform.tfstate"
-    region = "eu-north-1"
+  backend "s3" {
+    bucket       = "dogukan-devops-journey"
+    key          = "08-terraform-aws-vpc/terraform.tfstate"
+    region       = "eu-north-1"
     use_lockfile = true
   }
 }
 
 provider "aws" {
-    region = "eu-north-1"
+  region = "eu-north-1"
 
-    default_tags {
-        tags = {
-            Project = "devops-journey"
-            ManagedBy = "terraform"
-        }
+  default_tags {
+    tags = {
+      Project   = "devops-journey"
+      ManagedBy = "terraform"
     }
+  }
 }
 
 resource "aws_vpc" "main" {
-  cidr_block       = "10.0.0.0/16"
+  cidr_block = "10.0.0.0/16"
   tags = {
     Name = "devops-journey-vpc"
   }

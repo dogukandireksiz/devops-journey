@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     kubernetes = {
-      source  = "hashicorp/kubernetes"
+      source = "hashicorp/kubernetes"
     }
   }
 }
@@ -12,10 +12,10 @@ provider "kubernetes" {
 }
 
 
-resource "kubernetes_namespace_v1" "nginx"{
-    metadata{
-        name = "nginx"
-    }
+resource "kubernetes_namespace_v1" "nginx" {
+  metadata {
+    name = "nginx"
+  }
 }
 
 locals {
@@ -24,7 +24,7 @@ locals {
 
 resource "kubernetes_deployment_v1" "nginx" {
   metadata {
-    name = "nginx"
+    name      = "nginx"
     namespace = kubernetes_namespace_v1.nginx.metadata[0].name
   }
 
@@ -48,7 +48,7 @@ resource "kubernetes_deployment_v1" "nginx" {
         container {
           image = "nginx"
           name  = "nginx-example"
-          port{
+          port {
             container_port = local.nginx_port
           }
         }
@@ -58,18 +58,18 @@ resource "kubernetes_deployment_v1" "nginx" {
 }
 
 
-resource "kubernetes_service_v1" "nginx"{
-    metadata{
-        name = "nginx"
-        namespace = kubernetes_namespace_v1.nginx.metadata[0].name
+resource "kubernetes_service_v1" "nginx" {
+  metadata {
+    name      = "nginx"
+    namespace = kubernetes_namespace_v1.nginx.metadata[0].name
+  }
+  spec {
+    selector = { app = "nginx" }
+    type     = "NodePort"
+    port {
+      port        = 80
+      target_port = local.nginx_port
+      node_port   = 30000
     }
-    spec {
-        selector = {app = "nginx"}
-        type = "NodePort"
-        port{
-            port=80
-            target_port=local.nginx_port
-            node_port=30000
-        }
-    }
+  }
 } 
