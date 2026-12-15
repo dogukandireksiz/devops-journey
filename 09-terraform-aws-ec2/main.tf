@@ -64,7 +64,7 @@ output "ami_name_output" {
 
 resource "aws_key_pair" "devops-journey" {
   key_name   = "devops-journey"
-  public_key = file("~/.ssh/devops-journey.pub")
+  public_key = file(var.ssh_public_key_path)
 }
 
 

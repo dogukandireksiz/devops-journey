@@ -11,3 +11,9 @@ variable "server_count" {
     error_message = "Server count must be in between 3 and 1"
   }
 }
+
+variable "ssh_public_key_path" {
+  type        = string
+  default     = "~/.ssh/devops-journey.pub"
+  description = "Path to the SSH public key uploaded to AWS as the key pair"
+}
