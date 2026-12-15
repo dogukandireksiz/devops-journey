@@ -1,0 +1,13 @@
+name: first_workflow
+
+on: push
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Say hello
+        run: echo "hello"
