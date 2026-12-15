@@ -1,0 +1,24 @@
+name: Terraform CI
+
+on: push
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Init (no backend)
+        run: terraform init -backend=false
+        working-directory: 09-terraform-aws-ec2
+
+      - name: Validate
+        run: terraform validate
+        working-directory: 09-terraform-aws-ec2
