@@ -62,5 +62,3 @@ Every project has its own README with **how to run it** and **what I learned**.
 `.terraform/` folders, `*.tfstate` files and `terraform.tfvars` files are in `.gitignore`.
 Each project with secrets has a `terraform.tfvars.example` file to show which values are needed.
 Remote state lives in an S3 bucket (project `07`), and SSH private keys never leave my computer.
-
-
