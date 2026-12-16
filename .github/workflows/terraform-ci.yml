@@ -3,7 +3,7 @@ name: Terraform CI
 on: push
 
 jobs:
-  terraform:
+  fmt:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -15,10 +15,34 @@ jobs:
       - name: Check formatting
         run: terraform fmt -check -recursive
 
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir:
+          - 01-terraform-docker-nginx
+          - 02-terraform-wordpress-mysql
+          - 03-terraform-modules
+          - 04-terraform-kubernetes-nginx
+          - 05-terraform-workspaces
+          - 06-terraform-environments/environments/dev
+          - 06-terraform-environments/environments/prod
+          - 07-terraform-aws-s3
+          - 08-terraform-aws-vpc
+          - 09-terraform-aws-ec2
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v3
+
       - name: Init (no backend)
         run: terraform init -backend=false
-        working-directory: 09-terraform-aws-ec2
+        working-directory: ${{matrix.dir}}
 
       - name: Validate
         run: terraform validate
-        working-directory: 09-terraform-aws-ec2
+        working-directory: ${{matrix.dir}}
