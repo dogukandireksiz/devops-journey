@@ -31,7 +31,7 @@ resource "kubernetes_deployment_v1" "nginx" {
   }
 
   spec {
-    replicas = local.replicas[terraform.workspace]
+    replicas = lookup(local.replicas, terraform.workspace, local.replicas.dev)
 
     selector {
       match_labels = {
@@ -71,7 +71,7 @@ resource "kubernetes_service_v1" "nginx" {
     port {
       port        = 80
       target_port = local.nginx_port
-      node_port   = local.node_ports[terraform.workspace]
+      node_port   = lookup(local.node_ports, terraform.workspace, local.node_ports.dev)
     }
   }
-} 
+}
