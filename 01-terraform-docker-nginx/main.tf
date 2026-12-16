@@ -8,7 +8,7 @@ terraform {
 }
 
 provider "docker" {
-  # Configuration options
+  # Configuration options     
 }
 
 resource "docker_image" "image_nginx" {
