@@ -1,6 +1,18 @@
 name: Terraform CI
 
-on: push
+on:
+  push:
+    branches: main
+    paths:
+      - '**/*.tf'
+      - '**/*.hcl'
+      - '.github/workflows/terraform-ci.yml'
+
+  pull_request:
+    paths:
+      - '**/*.tf'
+      - '**/*.hcl'
+      - '.github/workflows/terraform-ci.yml'
 
 jobs:
   fmt:
